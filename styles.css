@@ -1,0 +1,347 @@
+:root {
+  --ink: #1a1410;
+  --paper: #f7f1e3;
+  --paper-2: #efe6d0;
+  --accent: #ff3b1d;
+  --accent-2: #ffd23f;
+  --line: #1a1410;
+  --muted: #5a4f44;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: "Helvetica Neue", Impact, Arial Black, sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4em;
+  line-height: 1.05;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 6px solid var(--accent);
+  padding: 4rem 1.5rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(900px 400px at 90% -10%, rgba(255,210,63,0.18), transparent 60%),
+    radial-gradient(700px 350px at 0% 110%, rgba(255,59,29,0.18), transparent 60%);
+  pointer-events: none;
+}
+.hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  margin: 0 0 1rem;
+}
+.hero h1 {
+  font-size: clamp(3rem, 12vw, 8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.hero h1 span {
+  color: var(--accent);
+  -webkit-text-stroke: 1px var(--paper);
+}
+.tagline {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  margin: 0.4rem 0 1rem;
+  color: var(--accent-2);
+}
+.lede {
+  max-width: 60ch;
+  font-size: 1.1rem;
+  margin: 0 0 2rem;
+  opacity: 0.92;
+}
+.hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  border-top: 1px dashed rgba(247,241,227,0.3);
+  padding-top: 1.2rem;
+}
+.hero-nav a {
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  border: 2px solid var(--paper);
+  padding: 0.4rem 0.8rem;
+  transition: background .15s, color .15s;
+}
+.hero-nav a:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+
+/* ---------- BLOCKS ---------- */
+.block { padding: 4rem 1.5rem; border-bottom: 2px solid var(--line); }
+.block.alt { background: var(--paper-2); }
+.block-inner { max-width: 1100px; margin: 0 auto; }
+.block h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  border-bottom: 4px solid var(--accent);
+  padding-bottom: 0.4rem;
+  display: inline-block;
+}
+.section-lede { font-size: 1.1rem; max-width: 65ch; margin-bottom: 2rem; }
+.footnote { color: var(--muted); font-size: 0.95rem; margin-top: 1.5rem; }
+
+/* manifesto */
+#manifesto .block-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.prose p { margin: 0 0 1rem; font-size: 1.05rem; }
+.prose .meta { color: var(--muted); font-size: 0.9rem; margin-top: 1.5rem; }
+.poster img { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--accent); }
+
+/* two-col layout used by aquece + oficinas */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.two-col img { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--accent-2); }
+
+/* agenda */
+.agenda-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.card.highlight { background: var(--accent-2); }
+.card h3 {
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  margin: 0.2rem 0 0.4rem;
+}
+.card-date {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0;
+}
+.card-place { color: var(--muted); margin: 0 0 0.8rem; font-style: italic; }
+.card-link {
+  margin-top: auto;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+/* lineup */
+.parte {
+  font-size: 1.6rem;
+  margin: 2.5rem 0 1rem;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+}
+.bands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+.band {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 1.2rem;
+  position: relative;
+  transition: transform .12s, box-shadow .12s;
+}
+.band:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+.band h4 {
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  margin: 0 0 0.2rem;
+}
+.band-origin {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 0.6rem;
+}
+.band p { font-size: 0.95rem; margin: 0 0 0.8rem; }
+.band a {
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 2px solid var(--ink);
+}
+
+.lineup-posters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.lineup-posters img {
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+.lineup-posters figcaption {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+/* aquece facts */
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  border-top: 2px solid var(--ink);
+}
+.facts li {
+  padding: 0.8rem 0;
+  border-bottom: 2px solid var(--ink);
+  font-size: 1rem;
+}
+.facts strong {
+  display: inline-block;
+  min-width: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/* oficinas */
+.oficina {
+  border-left: 4px solid var(--accent);
+  padding: 0.4rem 0 0.4rem 1rem;
+  margin: 1.2rem 0;
+}
+.oficina h3 {
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  margin: 0 0 0.3rem;
+}
+.oficina a { font-weight: 700; font-size: 0.9rem; }
+
+/* participa */
+.participa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--ink);
+}
+.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+
+/* sobre numbers */
+.numbers {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.numbers li {
+  padding: 1rem;
+  border: 2px solid var(--ink);
+  background: var(--paper-2);
+}
+.numbers span {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* footer */
+footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3rem 1.5rem 2rem;
+}
+footer h3 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  color: var(--accent-2);
+}
+footer .muted { color: rgba(247,241,227,0.7); font-size: 0.9rem; margin: 0.3rem 0; }
+footer a { color: var(--paper); }
+footer a:hover { color: var(--accent-2); }
+.footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+.links { list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.95rem; }
+.links li { margin: 0.4rem 0; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  #manifesto .block-inner,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .lineup-posters { grid-template-columns: 1fr; }
+  .hero { padding: 3rem 1.2rem 2.5rem; }
+  .block { padding: 3rem 1.2rem; }
+}
